@@ -1,125 +1,140 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Export plan: worked rubies, sapphires and emeralds (HS 710391)</title>
+<title>Gem export studio: worked rubies, sapphires and emeralds (HS 710391)</title>
 <style>
-:root{--bg:#161018;--bg2:#2a1620;--card:#241a28;--tx:#f6ecf0;--mu:#b9a6b0;--ru:#e0829f;--go:#e6c35c;--gr:#7ed99b;--rd:#ff7b7b;--bd:#4a3550}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Georgia,'Times New Roman',serif}
-h1,h2,h3,button,label,th,.k{font-family:Arial,Helvetica,sans-serif}
-.hero{background:var(--bg2);padding:26px 18px}.in{max-width:1100px;margin:auto}
-.hg{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:center}@media(max-width:800px){.hg{grid-template-columns:1fr}}
-h1{font-size:34px;line-height:1.1;margin:0 0 10px;color:#ffe3ec}.sub{color:var(--mu)}
-.pass{background:#120c14;border:2px solid #f6ecf0;border-radius:14px;padding:14px;box-shadow:6px 6px 0 #5a3a48}
-.pass h3{margin:0;font-size:19px}.pass small{color:var(--mu)}.pg{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:10px;border-top:1px dashed var(--bd);padding-top:10px}
-.pg span{display:block;font:11px Arial;color:var(--mu)}.pg b{font:700 17px Arial}.big{font-size:26px!important;color:var(--gr)}.neg{color:var(--rd)!important}.pos{color:var(--gr)}
-button{background:transparent;color:var(--tx);border:2px solid var(--tx);border-radius:20px;padding:6px 14px;cursor:pointer;font-weight:700;font-size:13px}button.on,button:hover{background:var(--tx);color:#161018}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 14px}.tabs button{border-color:var(--bd)}
-.panel{display:none}.panel.show{display:block}h2{font-size:24px;margin:6px 0 10px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:800px){.g2{grid-template-columns:1fr}}
-.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}.c h3{margin:0 0 8px;font-size:16px;color:#ffe3ec}.c.gn{background:#14281c}
-label{display:block;margin-top:10px;font-size:13px;color:var(--mu)}label span{display:flex;justify-content:space-between}label output{color:var(--tx);font-weight:700}
-input[type=range]{width:100%;accent-color:var(--gr)}input[type=number]{background:#120c14;color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:4px;width:78px}
-table{width:100%;border-collapse:collapse;font:13px Arial}th{text-align:left;color:var(--mu);font-weight:600;padding:5px;border-bottom:1px solid var(--bd)}td{padding:5px;border-bottom:1px solid #35283b}tr.t td{background:#3a2d17}
-.bar{height:14px;border-radius:7px;background:#3a2d3f;overflow:hidden}.bar i{display:block;height:100%;background:var(--gr)}.bar i.l{background:var(--rd)}
-.note{font-size:12.5px;color:var(--mu)}.warn{color:var(--go);font-size:13px}.k{font-size:30px;font-weight:700;color:var(--gr)}
-.hs div{padding:8px 12px;margin:4px 0;border-radius:8px;background:#3a2d17}.hs div:nth-child(2){margin-left:18px}.hs div:nth-child(3){margin-left:36px;background:#14281c}.hs div:nth-child(4){margin-left:54px;background:#f6ecf0;color:#161018}
+:root{--bg:#0c1020;--sf:#141a31;--sf2:#1c2442;--tx:#eef1fb;--mu:#9aa5c8;--ac:#f0b84a;--gd:#5be3a0;--bd:#2a3560;--rd:#ff6b7d;--g1:#ff5b7f;--g2:#7b1230}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#f4f1ea;--sf:#fffdf8;--sf2:#efe8d9;--tx:#1b1f33;--mu:#5d6482;--ac:#b9770e;--gd:#16875a;--bd:#ddd3be;--rd:#c4293f}}
+:root[data-theme=light]{--bg:#f4f1ea;--sf:#fffdf8;--sf2:#efe8d9;--tx:#1b1f33;--mu:#5d6482;--ac:#b9770e;--gd:#16875a;--bd:#ddd3be;--rd:#c4293f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 Arial,Helvetica,sans-serif;padding-bottom:96px}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400}
+.top{display:grid;grid-template-columns:1fr 260px;gap:20px;align-items:center;max-width:1120px;margin:auto;padding:34px 18px 10px}@media(max-width:760px){.top{grid-template-columns:1fr}}
+h1{font-size:clamp(28px,4.6vw,46px);line-height:1.08;margin:0 0 10px}h1 em{color:var(--ac)}.lede{color:var(--mu);max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chips button,.btn{background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:6px 13px;cursor:pointer;font-size:13px}.chips button.on,.btn:hover,.chips button:hover{border-color:var(--ac);color:var(--ac)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.stat{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:8px 12px}.stat span{display:block;font-size:11px;color:var(--mu)}.stat b{font-size:18px}
+#gemw{display:flex;justify-content:center}#gem{width:210px;transition:transform .4s,filter .4s;filter:drop-shadow(0 8px 24px color-mix(in srgb,var(--g1) 45%,transparent))}
+.wrap{max-width:1120px;margin:auto;padding:0 18px;display:grid;grid-template-columns:150px 1fr;gap:26px}@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+.rail{position:sticky;top:12px;align-self:start;display:flex;flex-direction:column;gap:2px;border-left:2px solid var(--bd);margin-top:20px}
+@media(max-width:860px){.rail{position:sticky;z-index:5;top:0;flex-direction:row;overflow-x:auto;border-left:0;border-bottom:1px solid var(--bd);background:var(--bg);margin:0;padding:6px 0}}
+.rail a{color:var(--mu);text-decoration:none;font-size:13px;padding:6px 10px;margin-left:-2px;border-left:2px solid transparent;white-space:nowrap}.rail a.on{color:var(--ac);border-color:var(--ac);font-weight:700}
+.sec{padding:26px 0 8px;scroll-margin-top:50px}.eye{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}h2{font-size:28px;margin:2px 0 12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.g2{grid-template-columns:1fr}}
+.c{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px}.c h3{margin:0 0 8px;font-size:15px}.c.hi{background:linear-gradient(135deg,var(--sf),var(--sf2))}
+label{display:block;margin-top:12px;font-size:13px;color:var(--mu)}label span{display:flex;justify-content:space-between}label output{color:var(--tx);font-weight:700}
+.rw{position:relative}.rw .tk{position:absolute;top:-3px;width:2px;height:8px;background:var(--ac);pointer-events:none;border-radius:1px}
+input[type=range]{width:100%;accent-color:var(--ac);margin:6px 0 0}
+.k{font-family:Georgia,serif;font-size:34px;color:var(--gd)}.neg{color:var(--rd)!important}.pos{color:var(--gd)}.note{font-size:12.5px;color:var(--mu)}.warn{font-size:13px;color:var(--ac)}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--mu);font-weight:600;padding:6px;border-bottom:1px solid var(--bd)}td{padding:6px;border-bottom:1px solid var(--bd)}
+.hs{display:flex;flex-direction:column;gap:6px}.hs div{padding:9px 12px;border-radius:10px;background:var(--sf2);border:1px solid var(--bd)}.hs div:nth-child(2){margin-left:16px}.hs div:nth-child(3){margin-left:32px}.hs div:nth-child(4){margin-left:48px;background:var(--ac);color:#12151f;font-weight:700}
+.bar{height:12px;border-radius:6px;background:var(--sf2);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g2),var(--g1));border-radius:6px}.bar i.l{background:var(--rd)}
+.rk{display:grid;grid-template-columns:118px 1fr 40px;gap:8px;align-items:center;margin:5px 0;font-size:13px}.rk.t span{color:var(--ac);font-weight:700}
+.wf{display:grid;grid-template-columns:150px 1fr 92px;gap:8px;align-items:center;margin:5px 0;font-size:12.5px}.wf .bar{height:18px;background:transparent;position:relative}.wf .bar i{position:absolute;top:0;height:100%;border-radius:4px;background:var(--gd)}.wf .bar i.n{background:var(--rd)}
+.sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.sc .c{margin:0}.sc .big{font-family:Georgia,serif;font-size:26px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--sf) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--bd);z-index:9}
+.dk{max-width:1120px;margin:auto;padding:8px 18px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}@media(max-width:700px){.dk{grid-template-columns:repeat(3,1fr)}.dk>div:nth-child(n+4){display:none}body{padding-bottom:70px}}
+.dk span{display:block;font-size:10.5px;color:var(--mu)}.dk b{font-size:16px}
 </style></head><body>
-<div class="hero"><div class="in hg"><div>
-<h1>Worked rubies, sapphires and emeralds: an export plan you can play with</h1>
-<p class="sub">A working prototype of the six-step export business model (HS 710391). Change any number and the plan on the right updates. Costs, capacity and fixed costs are <b>illustrative placeholders</b>; trade data is ITC Trade Map 2016-2025, MacMap and UNCTAD NTM.</p>
-<button id="reset">Reset to base case</button></div>
-<div class="pass"><small>Export plan | year 1</small><h3>Cut rubies, sapphires and emeralds</h3><small>HS 710391 | US line 71039100 | EU line 7103910000</small>
-<div class="pg"><div><span>Ship to</span><b>USA + France</b></div><div><span>Edge (RCA | price index)</span><b id="s_edge"></b></div>
-<div><span>Carats this year</span><b id="s_v"></b></div><div><span>Export revenue</span><b id="s_r"></b></div>
-<div><span>Profit now</span><b class="big" id="s_p"></b></div><div><span>vs base case</span><b id="s_d"></b></div>
-<div><span>Break-even</span><b id="s_be"></b></div><div><span>Worst-case profit</span><b id="s_w"></b></div>
-<div><span>Ready for the border</span><b id="s_rd"></b></div><div><span>Top-scoring market</span><b id="s_top"></b></div></div></div></div></div>
-<div class="in"><div class="tabs" id="tabs"></div>
+<div class="top"><div><div class="eye">Trade analytics | HS 710391 | US line 71039100 | EU line 7103910000</div>
+<h1>Gem export studio: <em>worked rubies, sapphires and emeralds</em></h1>
+<p class="lede">Drag any slider and the plan, the gem and the dock below update. The gold tick on every slider marks the base case, so you can see how far you have moved. Capacity, cost and fixed costs are illustrative placeholders; trade data is ITC Trade Map 2016-2025, MacMap and UNCTAD NTM.</p>
+<div class="chips" id="stone"><button data-a="#ff5b7f" data-b="#7b1230" class="on">Ruby</button><button data-a="#6aa3ff" data-b="#14307a">Sapphire</button><button data-a="#5be3a0" data-b="#0b5a3a">Emerald</button><button class="btn" id="reset">Reset to base case</button><button class="btn" id="theme">Light / dark</button></div>
+<div class="stats"><div class="stat"><span>Edge (RCA | price index)</span><b id="s_edge"></b></div><div class="stat"><span>Carats this year</span><b id="s_v"></b></div><div class="stat"><span>Export revenue</span><b id="s_r"></b></div></div></div>
+<div id="gemw"><svg id="gem" viewBox="0 0 200 180"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient></defs><polygon points="50,20 150,20 190,70 100,170 10,70" fill="url(#gg)"/><polygon points="50,20 100,70 10,70" fill="#fff" opacity=".22"/><polygon points="50,20 150,20 100,70" fill="#fff" opacity=".34"/><polygon points="150,20 190,70 100,70" fill="#fff" opacity=".1"/><polygon points="10,70 100,70 100,170" fill="#000" opacity=".1"/><polygon points="190,70 100,70 100,170" fill="#000" opacity=".26"/></svg></div></div>
 
-<div class="panel show"><h2>Step 1 | Find the product's address</h2><div class="g2"><div class="hs c"><div><b>71</b> Natural pearls, precious stones | chapter</div><div><b>7103</b> Precious and semi-precious stones, worked | heading</div><div><b>710391</b> Rubies, sapphires, emeralds, worked | same in every country</div><div><b>71039100 / 7103910000</b> US and EU national lines</div></div>
-<div class="c"><h3>What exactly are we selling?</h3><p>Cut and polished rubies, sapphires and emeralds, loose (not strung, mounted or set), mid-market quality. Rough stones (7103.10) are a different business. Quantities are in carats; India cuts in Jaipur.</p><p class="note">Only 6 digits are shared worldwide, so the US and EU 8 to 10 digit lines come from MacMap.</p></div></div></div>
+<div class="wrap"><nav class="rail" id="rail"><a href="#s1" class="on">1 Product & code</a><a href="#s2">2 Prove the edge</a><a href="#s3">3 Pick the market</a><a href="#s4">4 How much</a><a href="#s5">5 Money & risk</a><a href="#s6">6 Can we get in?</a></nav><main>
 
-<div class="panel"><h2>Step 2 | Do we have an edge?</h2><div class="g2"><div class="c"><h3>Revealed comparative advantage</h3>
+<section class="sec" id="s1"><div class="eye">Step 1</div><h2>Find the product's address</h2><div class="g2"><div class="hs c"><div><b>71</b> Natural pearls, precious stones | chapter</div><div><b>7103</b> Precious and semi-precious stones, worked | heading</div><div><b>710391</b> Rubies, sapphires, emeralds, worked | same in every country</div><div>71039100 / 7103910000 | US and EU national lines</div></div>
+<div class="c hi"><h3>What exactly are we selling?</h3><p>Cut and polished rubies, sapphires and emeralds, loose (not strung, mounted or set), mid-market quality. Rough stones (7103.10) are a different business. Quantities are in carats; India cuts in Jaipur.</p><p class="note">Only 6 digits are shared worldwide, so the US and EU 8 to 10 digit lines come from MacMap.</p></div></div></section>
+
+<section class="sec" id="s2"><div class="eye">Step 2</div><h2>Do we have an edge?</h2><div class="g2"><div class="c"><h3>Revealed comparative advantage</h3>
 <label><span>India share of world 710391 exports (%)<output id="o_ps"></output></span><input type="range" id="ps" min="0.5" max="8" step="0.01" value="3.56"></label>
 <label><span>India share of all world exports (%)<output id="o_ts"></output></span><input type="range" id="ts" min="0.5" max="4" step="0.01" value="1.84"></label>
 <p id="rca"></p><p class="note">2016: 2.51, 2024: 1.68, 2025: 1.93. Bands: below 1 none, 1-2 weak, 2-4 medium, above 4 strong.</p></div>
-<div class="c gn"><h3>Price position</h3><label><span>India price into the USA ($/ct)<output id="o_ip"></output></span><input type="range" id="ip" min="10" max="150" step="0.5" value="49.1"></label>
+<div class="c hi"><h3>Price position</h3><label><span>India price into the USA ($/ct)<output id="o_ip"></output></span><input type="range" id="ip" min="10" max="150" step="0.5" value="49.1"></label>
 <p id="pi"></p><p class="note">US average $67.3/ct (Trade Map 2025, carat reporters). India's all-market average is only $9.6/ct against a $76 world average for carat reporters, so India wins on cutting and volume, not price.</p></div></div>
-<div class="c"><h3>Who we compete with (export similarity, 2025)</h3><table><tr><th>Rival</th><th>ESI</th><th>Type</th></tr><tr><td>Thailand</td><td>69.7</td><td>producer</td></tr><tr><td>Sri Lanka</td><td>69.6</td><td>producer</td></tr><tr><td>USA</td><td>61.0</td><td>hub / re-exporter</td></tr></table><p class="note">ESI = sum of min(India share, rival share) over destination markets x 100. World rank: India #5 with 3.56% of $7.65bn.</p></div></div>
+<div class="c"><h3>Who we compete with (export similarity, 2025)</h3><table><tr><th>Rival</th><th>ESI</th><th>Type</th></tr><tr><td>Thailand</td><td>69.7</td><td>producer</td></tr><tr><td>Sri Lanka</td><td>69.6</td><td>producer</td></tr><tr><td>USA</td><td>61.0</td><td>hub / re-exporter</td></tr></table><p class="note">ESI = sum of min(India share, rival share) over destination markets x 100. World rank: India #5 with 3.56% of $7.65bn.</p></div></section>
 
-<div class="panel"><h2>Step 3 | Score the markets</h2><p class="sub">Four criteria scaled 0 to 1 across 10 markets. Your weights decide the winner; pick a preset or drag.</p>
-<div id="pre"></div><div class="g2" style="margin-top:10px"><div class="c"><h3>Your weights</h3><div id="wts"></div>
+<section class="sec" id="s3"><div class="eye">Step 3</div><h2>Score the markets</h2><p class="note">Four criteria scaled 0 to 1 across 10 markets. Your weights decide the winner; pick a preset or drag.</p>
+<div class="chips" id="pre"></div><div class="g2"><div class="c"><h3>Your weights</h3><div id="wts"></div>
 <label><span>Neutral score when unit value is n/a<output id="o_neu"></output></span><input type="range" id="neu" min="0" max="1" step="0.05" value="0.5"></label>
 <label><input type="checkbox" id="dir" checked> Reward headroom (low India share scores higher)</label></div>
-<div class="c"><h3 id="win"></h3><div id="rk"></div><p class="note">Hubs (HK, Switzerland, Thailand, Singapore) are partly re-export markets. Target markets USA and France are highlighted. Importer-reported India share: USA 10.0%, France 21.0%.</p></div></div></div>
+<div class="c hi"><h3 id="win"></h3><div id="rk"></div><p class="note">Hubs (HK, Switzerland, Thailand, Singapore) are partly re-export markets. Targets USA and France are in gold. Importer-reported India share: USA 10.0%, France 21.0%.</p></div></div></section>
 
-<div class="panel"><h2>Step 4 | How much can we sell?</h2><div class="g2"><div class="c"><h3>Bottom-up: what can we ship?</h3>
+<section class="sec" id="s4"><div class="eye">Step 4</div><h2>How much can we sell?</h2><div class="g2"><div class="c"><h3>Bottom-up: what can we ship?</h3>
 <label><span>Carats a week<output id="o_cap"></output></span><input type="range" id="cap" min="200" max="6000" step="100" value="2000"></label>
 <label><span>Weeks of supply<output id="o_wk"></output></span><input type="range" id="wk" min="4" max="52" step="1" value="40"></label>
 <label><span>Share of volume to the USA<output id="o_sp"></output></span><input type="range" id="sp" min="0" max="100" step="5" value="60"></label>
 <label><span>Price USA ($/ct)<output id="o_pu"></output></span><input type="range" id="pu" min="10" max="150" step="1" value="50"></label>
 <label><span>Price France ($/ct, proxy)<output id="o_pf"></output></span><input type="range" id="pf" min="10" max="150" step="1" value="50"></label>
 <p id="bu"></p><p class="note">France reports quantities in tons, so no unit value exists; $50 is a proxy from US import data (India $49, Thailand $43, US avg $67).</p></div>
-<div class="c gn"><h3>Top-down: is that realistic?</h3><p id="td"></p><div class="bar"><i id="tdb"></i></div><p class="note">Under 0.5%: aim higher. 0.5-2%: ambitious but believable. Over 5%: cut the plan. USA + France avg imports 2023-25: $1,392m + $410m.</p></div></div></div>
+<div class="c hi"><h3>Top-down: is that realistic?</h3><p id="td"></p><div class="bar"><i id="tdb"></i></div><p class="note">Under 0.5%: aim higher. 0.5-2%: ambitious but believable. Over 5%: cut the plan. USA + France avg imports 2023-25: $1,392m + $410m.</p></div></div></section>
 
-<div class="panel"><h2>Step 5 | Money and risk</h2><div class="g2"><div class="c"><h3>Costs and the US duty</h3>
+<section class="sec" id="s5"><div class="eye">Step 5</div><h2>Money and risk</h2><div class="g2"><div class="c"><h3>Costs and the US duty</h3>
 <label><span>Cost per carat ($)<output id="o_c"></output></span><input type="range" id="c" min="5" max="120" step="1" value="32"></label>
 <label><span>Fixed costs per year ($)<output id="o_fx"></output></span><input type="range" id="fx" min="0" max="500000" step="5000" value="120000"></label>
 <label><span>US additional duty, Section 301 (%)<output id="o_du"></output></span><input type="range" id="du" min="0" max="50" step="0.5" value="10"></label>
 <label><span>Share of that duty we absorb (%)<output id="o_ab"></output></span><input type="range" id="ab" min="0" max="100" step="10" value="0"></label>
 <p class="warn">Capacity, cost and fixed costs are placeholders, not data.</p></div>
-<div class="c"><h3>Break-even</h3><div class="k" id="mbe"></div><p id="mtx"></p></div></div>
-<div class="c"><h3>Stress test: change the shocks and compare with the base case</h3><table id="st"></table><div id="bars" style="margin-top:10px"></div><button id="rs" style="margin-top:8px">Reset scenarios</button></div></div>
+<div class="c hi"><h3>Break-even</h3><div class="k" id="mbe"></div><p id="mtx"></p><h3 style="margin-top:12px">Where the money goes (waterfall)</h3><div id="wf"></div></div></div>
+<div class="c"><h3>Stress test: four scenario cards, each with its own sliders, compared with the base case</h3><div class="sc" id="scs"></div><p id="bs" class="note" style="margin-top:10px"></p><button class="btn" id="rs" style="margin-top:6px">Reset scenarios</button></div></section>
 
-<div class="panel"><h2>Step 6 | Can we get in?</h2><div class="g2"><div class="c"><h3>Tariffs on 710391 (MacMap)</h3><table><tr><th>Exporter</th><th>USA MFN</th><th>+Sec. 301</th><th>France/EU</th></tr><tr><td>India</td><td>0%</td><td>+10%</td><td>0%</td></tr><tr><td>Thailand</td><td>0%</td><td>+12.5%</td><td>0%</td></tr><tr><td>Sri Lanka</td><td>0%</td><td>+10%</td><td>0%</td></tr></table>
+<section class="sec" id="s6"><div class="eye">Step 6</div><h2>Can we get in?</h2><div class="g2"><div class="c"><h3>Tariffs on 710391 (MacMap)</h3><table><tr><th>Exporter</th><th>USA MFN</th><th>+Sec. 301</th><th>France/EU</th></tr><tr><td>India</td><td>0%</td><td>+10%</td><td>0%</td></tr><tr><td>Thailand</td><td>0%</td><td>+12.5%</td><td>0%</td></tr><tr><td>Sri Lanka</td><td>0%</td><td>+10%</td><td>0%</td></tr></table>
 <p id="dp" style="margin-top:10px"></p><p class="warn">Section 301 forced-labor duty applies from 24 Jul 2026 (trade press: loose gemstones exempt only for EU, Switzerland and a few others, not India). Verify HTS 71039100 on the CBP exemption list.</p></div>
 <div class="c"><h3>Non-tariff measures and remedies (UNCTAD)</h3><table><tr><th></th><th>USA</th><th>France/EU</th></tr><tr><td>Measures</td><td>6 (1 specific, 5 general)</td><td>1</td></tr><tr><td>Top</td><td>B310 labelling (FTC Jewelry Guides); A530/A510 plant health; E320 N. Korea ban</td><td>B220 restricted substances</td></tr><tr><td>Remedies</td><td>Sec. 301 duty (not anti-dumping)</td><td>None</td></tr></table></div></div>
 <div class="g2"><div class="c"><h3>Logistics and risks</h3><p>Jaipur/Mumbai, air cargo to New York and Paris, insured courier. Risks: loss or theft, customs delay, US tariff changes (a further Section 301 action was proposed in Dec 2026), Myanmar-origin rules, mirror gap (importers report 2.5x USA and 11x France India's own exports). Fallback: move the split towards France.</p></div>
-<div class="c"><h3>Ready for the border?</h3><div id="ck"></div></div></div></div>
-</div>
+<div class="c"><h3>Ready for the border?</h3><div id="ck"></div></div></div></section>
+</main></div>
+
+<div class="dock"><div class="dk"><div><span>Profit now</span><b id="s_p"></b></div><div><span>vs base case</span><b id="s_d"></b></div><div><span>Break-even</span><b id="s_be"></b></div><div><span>Worst-case profit</span><b id="s_w"></b></div><div><span>Ready for the border</span><b id="s_rd"></b></div><div><span>Top-scoring market</span><b id="s_top"></b></div></div></div>
 <script>
 const $=id=>document.getElementById(id),f=(x,d=0)=>(+x).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
 const MK=[["Hong Kong, China","hub",1571.5,14.6,null,6.66],["Switzerland","hub",797.3,15.7,null,1.65],["USA","final",1392.1,6.3,67.3,4.00],["Thailand","hub",762.3,32.1,null,8.05],["France","final",410.1,20.7,null,1.86],["Italy","final",270.1,11.4,null,4.17],["United Kingdom","final",186.3,22.7,null,1.80],["Singapore","hub",61.1,15.6,null,0.70],["Japan","final",75.3,3.6,33.6,2.83],["China","final",114.8,-3.8,20.1,0.01]];
 const WN=["Size (avg imports)","Growth (CAGR 20-25)","Unit value","India share headroom"],PR={"Balanced":[40,25,10,25],"Size-seeker":[60,15,10,15],"Growth-seeker":[20,50,10,20],"Equal":[25,25,25,25]};
-const SC0=[["A: demand / tariff shock",-15,0,-30,null],["B: rough-stone cost rise",0,25,0,null],["C: combined worst case",-20,25,-50,null],["D: we absorb the full US duty",0,0,0,100]];
+const SC0=[["A: demand / tariff shock",-15,0,-30,0],["B: rough-stone cost rise",0,25,0,0],["C: combined worst case",-20,25,-50,0],["D: we absorb the full US duty",0,0,0,100]];
 const CK0=[["HS 71039100 / 7103910000 confirmed",1],["MFN duty checked (0%)",1],["Section 301 exemption list checked for 71039100",0],["FTC jewelry labelling and treatment disclosure ready",0],["Certificate of origin and insured courier arranged",0],["Myanmar-origin rules checked for rubies",0]];
-let sc=JSON.parse(JSON.stringify(SC0)),BASE=null;
-$('tabs').innerHTML=["Product & code","Prove the edge","Pick the market","How much","Money & risk","Can we get in?"].map((t,i)=>`<button data-i="${i}" class="${i?'':'on'}">${i+1} ${t}</button>`).join('');
-$('tabs').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;document.querySelectorAll('.panel').forEach((p,k)=>p.classList.toggle('show',k==i));document.querySelectorAll('#tabs button').forEach((b,k)=>b.classList.toggle('on',k==i))};
+const SL=[["Price shock %",-40,20,5],["Cost shock %",-20,60,5],["Volume shock %",-80,20,5],["Duty absorbed % (at least the main setting)",0,100,10]];
+let BASE=null;
 $('wts').innerHTML=WN.map((n,i)=>`<label><span>${n}<output id="o_w${i}"></output></span><input type="range" id="w${i}" min="0" max="100" step="5" value="${PR.Balanced[i]}"></label>`).join('');
-$('pre').innerHTML=Object.keys(PR).map(k=>`<button data-p="${k}">${k}</button> `).join('');
+$('pre').innerHTML=Object.keys(PR).map(k=>`<button data-p="${k}">${k}</button>`).join('');
 $('pre').onclick=e=>{const p=e.target.dataset.p;if(p){PR[p].forEach((v,i)=>$('w'+i).value=v);upd()}};
-$('ck').innerHTML=CK0.map((c,i)=>`<label style="color:var(--tx)"><input type="checkbox" class="ckb" ${c[1]?'checked':''}> ${c[0]}</label>`).join('');
+$('ck').innerHTML=CK0.map(c=>`<label style="color:var(--tx)"><input type="checkbox" class="ckb" ${c[1]?'checked':''}> ${c[0]}</label>`).join('');
+$('scs').innerHTML=SC0.map((s,i)=>`<div class="c"><h3>${s[0]}</h3><div class="big" id="sp${i}"></div><div class="note" id="sd${i}"></div><div class="bar" style="margin:6px 0"><i id="sb${i}"></i></div>${SL.map((l,k)=>`<label><span>${l[0]}<output id="so${i}_${k}"></output></span><input type="range" id="sc${i}_${k}" min="${l[1]}" max="${l[2]}" step="${l[3]}" value="${s[k+1]}"></label>`).join('')}</div>`).join('');
+$('stone').onclick=e=>{const a=e.target.dataset.a;if(!a)return;document.documentElement.style.setProperty('--g1',a);document.documentElement.style.setProperty('--g2',e.target.dataset.b);document.querySelectorAll('#stone button[data-a]').forEach(b=>b.classList.toggle('on',b===e.target))};
+$('theme').onclick=()=>{const d=document.documentElement,l=getComputedStyle(d).getPropertyValue('--bg').trim()=='#f4f1ea';d.dataset.theme=l?'dark':'light'};
 const nm=(v,a)=>{const x=a.filter(z=>z!==null),mn=Math.min(...x),mx=Math.max(...x);return v===null?null:(v-mn)/(mx-mn)};
 function score(){const W=[0,1,2,3].map(i=>+$('w'+i).value),S=W.reduce((a,b)=>a+b,0)||1,neu=+$('neu').value,dir=$('dir').checked,col=j=>MK.map(m=>m[j]);
  const R=MK.map(m=>{const n=[nm(m[2],col(2)),nm(m[3],col(3)),m[4]===null?neu:nm(m[4],col(4)),dir?1-nm(m[5],col(5)):nm(m[5],col(5))];return{n:m[0],t:m[1],s:n.reduce((a,x,i)=>a+x*W[i],0)/S*100}}).sort((a,b)=>b.s-a.s);
  const T=["USA","France"],top=R[0],fin=R.find(r=>r.t=="final");
  $('win').textContent=`${top.n} wins with ${f(top.s,1)} out of 100`;
- $('rk').innerHTML=R.map(r=>`<div style="display:grid;grid-template-columns:120px 1fr 42px;gap:8px;align-items:center;margin:4px 0;font:13px Arial"><span style="${T.includes(r.n)?'color:var(--go);font-weight:700':''}">${r.n}${r.t=='hub'?' (hub)':''}</span><div class="bar"><i style="width:${Math.max(r.s,1)}%"></i></div><b>${f(r.s,1)}</b></div>`).join('')+`<p class="note">Top final-demand market: ${fin.n}. Weights are rescaled to 100%.</p>`;
- W.forEach((x,i)=>$('o_w'+i).textContent=x+'%');$('o_neu').textContent=neu;return top.n+(top.n==fin.n?'':'')}
-function mdl(pc,cc,vc,a){const cap=+$('cap').value,wk=+$('wk').value,sp=+$('sp').value/100,pu=+$('pu').value,pf=+$('pf').value,c=+$('c').value,fx=+$('fx').value,du=+$('du').value/100;if(a==null)a=+$('ab').value/100;
- const v=cap*wk*(1+vc),pU=pu*(1+pc)*(1+du*(1-a))/(1+du),rev=v*sp*pU+v*(1-sp)*pf*(1+pc),cost=v*c*(1+cc);return{v,rev,pr:rev-cost-fx,m:v?(rev-cost)/v:0,fx}}
+ $('rk').innerHTML=R.map(r=>`<div class="rk ${T.includes(r.n)?'t':''}"><span>${r.n}${r.t=='hub'?' (hub)':''}</span><div class="bar"><i style="width:${Math.max(r.s,1)}%"></i></div><b>${f(r.s,1)}</b></div>`).join('')+`<p class="note">Top final-demand market: ${fin.n}. Weights are rescaled to 100%.</p>`;
+ W.forEach((x,i)=>$('o_w'+i).textContent=x+'%');$('o_neu').textContent=neu;return top.n}
+function mdl(pc,cc,vc,a){const cap=+$('cap').value,wk=+$('wk').value,sp=+$('sp').value/100,pu=+$('pu').value,pf=+$('pf').value,c=+$('c').value,fx=+$('fx').value,du=+$('du').value/100;a=Math.max(a,+$('ab').value/100);
+ const v=cap*wk*(1+vc),pU=pu*(1+pc)*(1+du*(1-a))/(1+du),gross=v*(sp*pu*(1+pc)+(1-sp)*pf*(1+pc)),rev=v*sp*pU+v*(1-sp)*pf*(1+pc),cost=v*c*(1+cc);return{v,gross,duty:gross-rev,rev,cost,pr:rev-cost-fx,m:v?(rev-cost)/v:0,fx}}
 function upd(){
  const out={ps:'%',ts:'%',ip:'$',cap:'',wk:' weeks',sp:'% USA',pu:'$',pf:'$',c:'$',fx:'$',du:'%',ab:'%'};
  for(const k in out){const e=$('o_'+k);if(!e)continue;const v=+$(k).value,u=out[k];e.textContent=u=='$'?'$'+f(v,k=='ip'?1:0):(k=='ps'||k=='ts')?f(v,2)+'%':f(v)+u}
  const top=score(),rca=+$('ps').value/+$('ts').value,band=rca<1?'none':rca<2?'weak':rca<4?'medium':'strong',pi=+$('ip').value/67.3;
  $('rca').innerHTML=`RCA = ${f($('ps').value,2)}% / ${f($('ts').value,2)}% = <b>${f(rca,2)}</b> (${band})`;
  $('pi').innerHTML=`India sells into the USA at <b>${f(pi,2)}x</b> the US average price.<br><span class="k">${f(pi,2)}x</span>`;
- const b=mdl(0,0,0),pu=+$('pu').value,du=+$('du').value/100;
+ const b=mdl(0,0,0,0),pu=+$('pu').value,du=+$('du').value/100,ab=+$('ab').value/100;
  $('bu').innerHTML=`${f(+$('cap').value)} ct x ${$('wk').value} weeks = <b>${f(b.v)} ct</b> | revenue <span class="k" style="font-size:22px">$${f(b.rev)}</span>`;
- const imp=1802.2,sh=b.rev/1e6/imp*100;$('td').innerHTML=`Our sales / USA + France imports = <span class="k">${f(sh,2)}%</span>`;$('tdb').style.width=Math.min(sh*10,100)+'%';
- $('td').innerHTML+=`<br>${sh<.5?'Under 0.5%: conservative, aim higher.':sh<=2?'Ambitious but believable.':sh<=5?'Stretching: check the plan.':'Over 5%: cut the plan.'}`;
+ const imp=1802.2,sh=b.rev/1e6/imp*100;$('td').innerHTML=`Our sales / USA + France imports = <span class="k">${f(sh,2)}%</span><br>${sh<.5?'Under 0.5%: conservative, aim higher.':sh<=2?'Ambitious but believable.':sh<=5?'Stretching: check the plan.':'Over 5%: cut the plan.'}`;$('tdb').style.width=Math.min(sh*10,100)+'%';
  const be=b.m>0?b.fx/b.m:Infinity;$('mbe').textContent=isFinite(be)?f(be)+' ct':'never';
- $('mtx').innerHTML=`Margin ${'$'+f(b.m,2)} per carat | break-even in ${isFinite(be)?f(be/(+$('cap').value),1):'-'} weeks of output | year-1 profit <b class="${b.pr<0?'neg':'pos'}">$${f(b.pr)}</b>`;
+ $('mtx').innerHTML=`Margin $${f(b.m,2)} per carat | break-even in ${isFinite(be)?f(be/(+$('cap').value),1):'-'} weeks of output | year-1 profit <b class="${b.pr<0?'neg':'pos'}">$${f(b.pr)}</b>`;
+ const st=[['Revenue at list price',b.gross,'p'],['Duty we absorb',-b.duty,'n'],['Rough stone + cutting cost',-b.cost,'n'],['Fixed costs',-b.fx,'n']];let run=0;const mx=Math.max(b.gross,1);
+ $('wf').innerHTML=st.map(x=>{const s=run,e=run+x[1];run=e;const l=Math.min(s,e)/mx*100,w=Math.abs(x[1])/mx*100;return `<div class="wf"><span>${x[0]}</span><div class="bar"><i class="${x[2]=='n'?'n':''}" style="left:${Math.max(l,0)}%;width:${w}%"></i></div><b>${x[1]<0?'-':''}$${f(Math.abs(x[1]))}</b></div>`}).join('')+`<div class="wf"><span><b>Profit</b></span><div class="bar"><i class="${b.pr<0?'n':''}" style="left:0;width:${Math.min(Math.abs(b.pr)/mx*100,100)}%"></i></div><b class="${b.pr<0?'neg':'pos'}">$${f(b.pr)}</b></div>`;
  $('dp').innerHTML=`Buyer price duty-paid at your $${f(pu)}: <b>USA India $${f(pu*(1+du),2)}</b>, Sri Lanka $${f(pu*1.10,2)}, Thailand $${f(pu*1.125,2)} | France $${f(+$('pf').value,2)} for all.`;
- const S=sc.map(s=>({n:s[0],r:mdl(s[1]/100,s[2]/100,s[3]/100,s[4]==null?null:s[4]/100)})),all=[{n:'Base (current sliders)',r:b},...S],worst=Math.min(...all.map(x=>x.r.pr)),mx=Math.max(...all.map(x=>Math.abs(x.r.pr)),1);
- $('st').innerHTML='<tr><th>Scenario</th><th>Price %</th><th>Cost %</th><th>Volume %</th><th>Duty absorbed %</th><th>Profit $</th><th>vs base</th></tr>'+S.map((s,i)=>`<tr><td>${s.n}</td>${[1,2,3].map(k=>`<td><input type="number" value="${sc[i][k]}" data-i="${i}" data-k="${k}"></td>`).join('')}<td>${sc[i][4]==null?'slider':`<input type="number" value="${sc[i][4]}" data-i="${i}" data-k="4">`}</td><td><b class="${s.r.pr<0?'neg':'pos'}">${f(s.r.pr)}</b></td><td>${f(s.r.pr-b.pr)}</td></tr>`).join('');
- $('st').querySelectorAll('input').forEach(e=>e.onchange=()=>{sc[e.dataset.i][e.dataset.k]=+e.value;upd()});
- $('bars').innerHTML=all.map(x=>`<div style="display:grid;grid-template-columns:190px 1fr 90px;gap:8px;align-items:center;margin:3px 0;font:12px Arial"><span>${x.n}</span><div class="bar"><i class="${x.r.pr<0?'l':''}" style="width:${Math.abs(x.r.pr)/mx*100}%"></i></div><b>$${f(x.r.pr)}</b></div>`).join('');
- const ck=[...document.querySelectorAll('.ckb')],rd=ck.filter(x=>x.checked).length/ck.length*100,ed=pi*0+(+$('ip').value/67.3);
- if(!BASE)BASE=b.pr;const d=b.pr-BASE;
- $('s_edge').textContent=f(rca,1)+' | '+f(pi,2)+'x';$('s_v').textContent=f(b.v);$('s_r').textContent='$'+f(b.rev);$('s_p').textContent='$'+f(b.pr);$('s_p').className='big'+(b.pr<0?' neg':'');
- $('s_d').textContent=(d>=0?'+':'')+f(d);$('s_d').className=d<0?'neg':'pos';$('s_be').textContent=isFinite(be)?f(be)+' ct':'never';$('s_w').textContent='$'+f(worst);$('s_w').className=worst<0?'neg':'';$('s_rd').textContent=f(rd)+'%';$('s_top').textContent=top;}
-$('rs').onclick=()=>{sc=JSON.parse(JSON.stringify(SC0));upd()};
-$('reset').onclick=()=>{document.querySelectorAll('input[type=range]').forEach(e=>e.value=e.defaultValue);document.querySelectorAll('input[type=checkbox]').forEach(e=>e.checked=e.defaultChecked);sc=JSON.parse(JSON.stringify(SC0));upd()};
+ const S=SC0.map((s,i)=>{const v=SL.map((l,k)=>+$(`sc${i}_${k}`).value);SL.forEach((l,k)=>$(`so${i}_${k}`).textContent=v[k]+'%');return{n:s[0],r:mdl(v[0]/100,v[1]/100,v[2]/100,v[3]/100)}});
+ const all=[b,...S.map(s=>s.r)],worst=Math.min(...all.map(x=>x.pr)),mxp=Math.max(...all.map(x=>Math.abs(x.pr)),1);
+ S.forEach((s,i)=>{const e=$('sp'+i);e.textContent='$'+f(s.r.pr);e.className='big '+(s.r.pr<0?'neg':'pos');$('sd'+i).textContent=`${s.r.pr-b.pr>=0?'+':''}${f(s.r.pr-b.pr)} vs base case`;const bar=$('sb'+i);bar.style.width=Math.abs(s.r.pr)/mxp*100+'%';bar.className=s.r.pr<0?'l':''});
+ $('bs').textContent=`Base case (current sliders): $${f(b.pr)}. Worst scenario: $${f(worst)}.`;
+ const ck=[...document.querySelectorAll('.ckb')],rd=ck.filter(x=>x.checked).length/ck.length*100;
+ if(BASE===null)BASE=b.pr;const d=b.pr-BASE;
+ $('s_edge').textContent=f(rca,1)+' | '+f(pi,2)+'x';$('s_v').textContent=f(b.v);$('s_r').textContent='$'+f(b.rev);$('s_p').textContent='$'+f(b.pr);$('s_p').className=b.pr<0?'neg':'';
+ $('s_d').textContent=(d>=0?'+':'')+f(d);$('s_d').className=d<0?'neg':'pos';$('s_be').textContent=isFinite(be)?f(be)+' ct':'never';$('s_w').textContent='$'+f(worst);$('s_w').className=worst<0?'neg':'';$('s_rd').textContent=f(rd)+'%';$('s_top').textContent=top;
+ const g=$('gem');if(g){g.style.transform=`scale(${0.7+Math.min(Math.max(b.rev,0)/6e6,1)*0.5})`;g.style.filter=b.pr<0?'grayscale(1)':''}}
+$('rs').onclick=()=>{SC0.forEach((s,i)=>SL.forEach((l,k)=>$(`sc${i}_${k}`).value=s[k+1]));upd()};
+$('reset').onclick=()=>{document.querySelectorAll('input[type=range]').forEach(e=>e.value=e.defaultValue);document.querySelectorAll('input[type=checkbox]').forEach(e=>e.checked=e.defaultChecked);upd()};
 document.querySelectorAll('input[type=range],input[type=checkbox]').forEach(e=>e.oninput=upd);upd();
+try{document.querySelectorAll('input[type=range]').forEach(e=>{const w=document.createElement('div');w.className='rw';e.parentNode.insertBefore(w,e);w.appendChild(e);const t=document.createElement('i');t.className='tk';t.style.left=((+e.defaultValue-e.min)/(e.max-e.min)*100)+'%';w.appendChild(t)})}catch(x){}
+try{if(typeof IntersectionObserver!='undefined'){const L=[...document.querySelectorAll('#rail a')],io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)L.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+en.target.id))}),{rootMargin:'-30% 0px -60% 0px'});document.querySelectorAll('.sec').forEach(s=>io.observe(s))}}catch(x){}
 </script></body></html>
